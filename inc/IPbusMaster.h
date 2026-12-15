@@ -2,7 +2,7 @@
 #define IPbusInterface_H
 
 #include <mutex>
-#include <boost/asio.hpp>
+#include <asio.hpp>
 #include <memory>
 #include<chrono>
 #include <pthread.h>
@@ -23,19 +23,19 @@ namespace ipbus
 class IPbusMaster
 {
  private:
-  // BOOST ASIO //
+  // ASIO //
 
-  boost::asio::io_context& m_ioContext;
+  asio::io_context& m_ioContext;
 
   uint16_t m_localPort;
   uint16_t m_remotePort;
 
   std::string m_ipAddress;
 
-  boost::asio::ip::udp::endpoint m_localEndpoint;
-  boost::asio::ip::udp::endpoint m_remoteEndpoint;
+  asio::ip::udp::endpoint m_localEndpoint;
+  asio::ip::udp::endpoint m_remoteEndpoint;
 
-  boost::asio::ip::udp::socket m_socket;
+  asio::ip::udp::socket m_socket;
 
   // IPBUS status //
 
@@ -49,15 +49,15 @@ class IPbusMaster
 
   size_t receive(char* destBuffer, size_t maxSize);
 
-  void handleReceive(const boost::system::error_code& ec, std::size_t length);
+  void handleReceive(const asio::error_code& ec, std::size_t length);
   void handleDeadline();
-  boost::asio::steady_timer m_timer;
+  asio::steady_timer m_timer;
 
   enum class ReceiveStatus{Wait, Expired, Received} m_receiveStatus;
   pthread_mutex_t m_receiveStatusMutex;
 
   size_t m_receivedSize;
-  boost::system::error_code m_error;
+  asio::error_code m_error;
 
   std::chrono::milliseconds m_timeout{2000};
 
@@ -68,7 +68,7 @@ class IPbusMaster
 
  public:
 
-  IPbusMaster(boost::asio::io_context& ioContext, std::string address = "172.20.75.175", uint16_t lport = 0, uint16_t rport = 50001);
+  IPbusMaster(asio::io_context& ioContext, std::string address = "172.20.75.175", uint16_t lport = 0, uint16_t rport = 50001);
   virtual ~IPbusMaster() {}
 
   bool checkStatus();

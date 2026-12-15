@@ -12,8 +12,9 @@ Full IPbus documentation is provided  [here](https://ipbus.web.cern.ch/doc/user/
 ## Building
 
 ### Requirements
-- C++20
-- boost::asio
+- C++17 (or newer)
+- standalone `asio`
+- `spdlog`
 - pthread
 
 ### Step-by-step
@@ -71,7 +72,7 @@ bool addTransaction(enums::transactions::TransactionType type, \\ transaction ty
 ## IPbusMaster
 
 ### Example
-You can find an examples within the test directory. Content of the example.cpp file is included below.
+Below is a basic usage example:
 ```
 #include <iostream>
 #include <chrono>
@@ -85,7 +86,7 @@ int main() {
     try {
         srand(time(NULL));
 
-        boost::asio::io_context io;
+        asio::io_context io;
         IPbusMaster target(io,"172.20.75.175", 0, 50001);
         IPbusRequest request;
         IPbusResponse response;
@@ -106,7 +107,7 @@ int main() {
 }
 ```
 In general, sending IPbus packet as master follows below schema.
-1. Create a boost::asio::io_context variable (it must exist for the entire program's lifetime).
+1. Create an `asio::io_context` variable (it must exist for the entire program's lifetime).
 2. Create IPbusMaster object, you need to provide io_context, remote device address, and port it listens to
 3. Create IPbusRequest and IPbusResponse
 4. Create a buffer for data

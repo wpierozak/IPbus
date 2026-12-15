@@ -1,4 +1,5 @@
 #include"IPbusResponse.h"
+#include <spdlog/spdlog.h>
 namespace ipbus
 {
     IPbusResponse::IPbusResponse()
@@ -19,7 +20,7 @@ namespace ipbus
     {
         if(m_size + nWords + 1 > maxPacket)
         {
-            BOOST_LOG_TRIVIAL(warning) << "Response packet size exceeded";
+            spdlog::warn("Response packet size exceeded");
         }
 
         m_buffer[m_size++] = TransactionHeader(type, nWords, m_transactionsNumber++, infoCode);
@@ -44,7 +45,7 @@ namespace ipbus
             {
                 if(dataIn != nullptr)
                 {
-                    BOOST_LOG_TRIVIAL(warning) << "Write transaction response should contain only header!";
+                    spdlog::warn("Write transaction response should contain only header!");
                 }
             }
             break;
@@ -54,11 +55,11 @@ namespace ipbus
             {
                 if(nWords != 1)
                 {
-                    BOOST_LOG_TRIVIAL(warning)  << "RMWbits/RMWsum response should contain only the register value before operation";
+                    spdlog::warn("RMWbits/RMWsum response should contain only the register value before operation");
                 }
                 if(dataIn == nullptr)
                 {
-                    BOOST_LOG_TRIVIAL(error) << "RMWbits/RMWsum response data was not provided!";
+                    spdlog::error("RMWbits/RMWsum response data was not provided!");
                     return false;
                 }
                 memcpy(m_buffer + m_size, dataIn, wordSize);
@@ -67,7 +68,7 @@ namespace ipbus
             break;
 
             default:
-                BOOST_LOG_TRIVIAL(warning) << "Unknown transaction type " << type << ": no transaction was added";
+                spdlog::warn("Unknown transaction type {}: no transaction was added", static_cast<int>(type));
                 return false;
             break;
         }

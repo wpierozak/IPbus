@@ -1,5 +1,6 @@
 #include"IPbusRequest.h"
 #include"IPbusStatusPacket.h"
+#include <spdlog/spdlog.h>
 namespace ipbus
 {
     IPbusRequest::IPbusRequest()
@@ -23,7 +24,7 @@ namespace ipbus
     {
         if(m_size + nWords + 1 > maxPacket)
         {
-            BOOST_LOG_TRIVIAL(error) << "Request packet size exceeded";
+            spdlog::error("Request packet size exceeded");
             return;
         }
 
@@ -60,13 +61,13 @@ namespace ipbus
             break;
 
         default:
-            BOOST_LOG_TRIVIAL(warning) << "Unknown transaction type " << type << ": no transaction was added";
+            spdlog::warn("Unknown transaction type {}: no transaction was added", static_cast<int>(type));
             break;
         }
 
         if(m_expectedResponseSize > maxPacket)
         {
-            BOOST_LOG_TRIVIAL(error) << "Response packet size exceeded";
+            spdlog::error("Response packet size exceeded");
             // ADD THROW!!!
             return;
         }

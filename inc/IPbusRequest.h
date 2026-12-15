@@ -1,5 +1,5 @@
+#include <vector>
 #include"IPbusHeaders.h"
-#include"IPbusPacket.h"
 #include"IPbusPacket.h"
 
 #ifndef IPBUS_REQUEST

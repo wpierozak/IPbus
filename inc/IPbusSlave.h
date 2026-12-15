@@ -2,7 +2,7 @@
 #include"IPbusResponse.h"
 #include"IPbusStatusPacket.h"
 #include"Memory.h"
-#include<boost/asio.hpp>
+#include <asio.hpp>
 #include <functional>
 
 #ifndef IPBUS_SLAVE
@@ -13,7 +13,7 @@ namespace ipbus
     class IPbusSlave
     {
        public:
-        IPbusSlave(boost::asio::io_context& io, Memory& memory, uint16_t lport);
+        IPbusSlave(asio::io_context& io, Memory& memory, uint16_t lport);
         bool openSocket();
         void startAsyncRecv();
 
@@ -25,9 +25,9 @@ namespace ipbus
         void setRequestCallback(std::function<void(const IPbusRequest& req)> f);
        private:
 
-        void handleRequest(const boost::system::error_code& ec, std::size_t length);
-        void sendResponse(const boost::asio::ip::udp::endpoint&);
-        void sendStatusResponse(const boost::asio::ip::udp::endpoint&);
+        void handleRequest(const asio::error_code& ec, std::size_t length);
+        void sendResponse(const asio::ip::udp::endpoint&);
+        void sendStatusResponse(const asio::ip::udp::endpoint&);
 
         InfoCode read(uint32_t address, uint8_t words, uint32_t* out);
         InfoCode write(uint32_t address, uint8_t words, uint32_t* in);
@@ -36,12 +36,12 @@ namespace ipbus
         InfoCode readNonIncrement(uint32_t address, uint8_t words, uint32_t* out);
         InfoCode writeNonIncrement(uint32_t address, uint8_t words, uint32_t* in);
 
-        boost::asio::io_context& m_ioContext;
+        asio::io_context& m_ioContext;
         uint16_t m_localPort;
         
-        boost::asio::ip::udp::socket m_socket;
-        boost::asio::ip::udp::endpoint m_remoteEndpoint;
-        boost::asio::ip::udp::endpoint m_localEndpoint;
+        asio::ip::udp::socket m_socket;
+        asio::ip::udp::endpoint m_remoteEndpoint;
+        asio::ip::udp::endpoint m_localEndpoint;
 
         StatusPacket m_statusRequest;
         StatusPacket m_statusResponse;
