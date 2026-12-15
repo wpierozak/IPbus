@@ -5,7 +5,7 @@ project(IPbusProject VERSION 1.0 LANGUAGES CXX)
 
 # Parent's standard must win when used as a subproject.
 if (NOT DEFINED CMAKE_CXX_STANDARD)
-    set(CMAKE_CXX_STANDARD 17)
+    set(CMAKE_CXX_STANDARD 20)
 endif ()
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -81,3 +81,8 @@ target_link_libraries(ipbus
     PRIVATE ${IPBUS_SPDLOG_TARGET}
 )
 target_compile_options(ipbus PRIVATE -Wall -Wextra -Wpedantic)
+
+option(IPBUS_BUILD_CLI "Build the IPbus CLI tool" OFF)
+if (IPBUS_BUILD_CLI)
+    add_subdirectory(cli)
+endif ()

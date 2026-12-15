@@ -12,7 +12,7 @@ Full IPbus documentation is provided  [here](https://ipbus.web.cern.ch/doc/user/
 ## Building
 
 ### Requirements
-- C++17 (or newer)
+- C++20 (or newer)
 - standalone `asio`
 - `spdlog`
 - pthread
@@ -113,6 +113,41 @@ In general, sending IPbus packet as master follows below schema.
 4. Create a buffer for data
 5. Add transaction to the request: you need to provide transaction type, register address, buffer address and number of words
 6. Pass request and response to IPbusMaster::transceive
+
+## CLI
+
+Building the CLI (`bin/ipbus-cli`) is optional (`IPBUS_BUILD_CLI=OFF` by default). Enable it at configure time:
+
+```bash
+cmake -S . -B build -DIPBUS_BUILD_CLI=ON
+cmake --build build
+```
+
+Execute a single IPbus operation from the command line:
+
+```bash
+./bin/ipbus-cli [options] <address:port> <operation> [hex_args...]
+```
+
+All numeric operation arguments are 32-bit hexadecimal values (with or without `0x` prefix). Returned words are printed to `stdout` as `0xXXXXXXXX` (one per line), while logs go to `stderr`.
+
+### Examples
+```bash
+# Check device status
+./bin/ipbus-cli 127.0.0.1:50001 status
+
+# Write two words starting at 0x1000
+./bin/ipbus-cli 127.0.0.1:50001 write 0x1000 0x12345678 0xdeadbeef
+
+# Read two words starting at 0x1000
+./bin/ipbus-cli 127.0.0.1:50001 read 0x1000 0x2
+
+# Read-modify-write bits (and_mask, or_mask) and sum (addend)
+./bin/ipbus-cli 127.0.0.1:50001 rmwbits 0x1000 0xffff0000 0x0000abcd
+./bin/ipbus-cli 127.0.0.1:50001 rmwsum 0x1000 0x1
+```
+
+Run `./bin/ipbus-cli --help` for the full list of operations and options.
 
 
 
